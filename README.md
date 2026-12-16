@@ -1,4 +1,4 @@
-# Emarge
+﻿# Emarge
 
 **Emarge** permet à un formateur de faire l'appel d'une cohorte en un clic sur téléphone ou ordinateur, de suivre le taux de présence par séance et par apprenant, et d'exporter la feuille d'émargement en CSV.
 
@@ -10,7 +10,7 @@
 
 ## Aperçu
 
-> *Capture d'écran à ajouter dans `docs/capture-emarge.png` après ouverture sur l'URL publique (onglet Appel + onglet Assiduité).*
+![Aperçu Emarge — Tableau de bord d'assiduité](docs/capture-emarge.png)
 
 ## Les trois fonctionnalités
 
