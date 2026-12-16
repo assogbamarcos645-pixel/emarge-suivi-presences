@@ -4,7 +4,7 @@
 
 ## Démonstration en ligne
 
-- **Adresse publique** : *(à renseigner après activation de GitHub Pages ou import sur Vercel — le workflow `.github/workflows/deploy-pages.yml` et `vercel.json` sont déjà prêts)*.
+- **Adresse publique** : https://assogbamarcos645-pixel.github.io/emarge-suivi-presences/
 - **Choix d'hébergement** : **GitHub Pages** (avec alternative 1-clic **Vercel**), gratuit, nativement branché sur la branche `main` via GitHub Actions et suffisant pour une application statique sans serveur ni secret.
 - **Données de démonstration** : 6 apprenants et 3 séances préchargés dès la première ouverture, utilisables immédiatement sans créer de compte (bouton « Réinitialiser les données de démo » disponible dans l'onglet *Séances & Apprenants*).
 
