@@ -14,9 +14,9 @@ const CLE_THEME = 'emarge:theme';
 
 function chargerTheme(): Theme {
   try {
-    return window.localStorage.getItem(CLE_THEME) === 'light' ? 'light' : 'dark';
+    return window.localStorage.getItem(CLE_THEME) === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
