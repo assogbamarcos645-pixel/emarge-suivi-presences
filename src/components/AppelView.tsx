@@ -82,11 +82,23 @@ export function AppelView({ etat, onChangerEtat }: AppelViewProps) {
           </button>
         </div>
 
-        <div className="summary-chips" aria-label="Compteurs de la séance">
-          <span className="chip chip-present">Présents : {compteurs.presents}</span>
-          <span className="chip chip-retard">Retards : {compteurs.retards}</span>
-          <span className="chip chip-absent">Absents : {compteurs.absents}</span>
-          <span className="chip chip-muted">Non pointés : {compteurs.nonPointes}</span>
+        <div className="summary-grid" aria-label="Compteurs de la séance">
+          <div className="summary-tile tile-present">
+            <span>Présents</span>
+            <strong>{compteurs.presents}</strong>
+          </div>
+          <div className="summary-tile tile-retard">
+            <span>Retards</span>
+            <strong>{compteurs.retards}</strong>
+          </div>
+          <div className="summary-tile tile-absent">
+            <span>Absents</span>
+            <strong>{compteurs.absents}</strong>
+          </div>
+          <div className="summary-tile tile-muted">
+            <span>Non pointés</span>
+            <strong>{compteurs.nonPointes}</strong>
+          </div>
         </div>
 
         <div className="progress-track" aria-label={`Avancement de l'appel : ${pctAppel} %`}>

@@ -32,12 +32,18 @@ export function App() {
             <p>{etat.nomFormation}</p>
           </div>
         </div>
-        <div className="header-pill" aria-label="Synthèse rapide">
-          <span className="header-dot" aria-hidden="true" />
-          <span>
-            {actifs} apprenants ·{' '}
-            {synthese.tauxGlobal === null ? 'Aucun appel' : `${synthese.tauxGlobal} % d'assiduité`}
-          </span>
+        <div className="header-stats" aria-label="Synthèse rapide">
+          <div className="header-stat">
+            <span className="header-stat-value">{actifs}</span>
+            <span className="header-stat-label">Apprenants</span>
+          </div>
+          <span className="header-stat-divider" aria-hidden="true" />
+          <div className="header-stat">
+            <span className="header-stat-value">
+              {synthese.tauxGlobal === null ? '—' : `${synthese.tauxGlobal} %`}
+            </span>
+            <span className="header-stat-label">Assiduité</span>
+          </div>
         </div>
       </header>
 
