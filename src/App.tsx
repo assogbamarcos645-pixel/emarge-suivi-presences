@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
+import { GestionView } from './components/GestionView';
 import type { EtatFormation } from './domain/types';
+import { creerDonneesDemo } from './storage/demoData';
 import { chargerEtat, sauvegarderEtat } from './storage/localStorage';
 
 type Onglet = 'appel' | 'gestion' | 'assiduite';
 
 export function App() {
-  const [etat] = useState<EtatFormation>(() => chargerEtat());
-  const [onglet, setOnglet] = useState<Onglet>('appel');
+  const [etat, setEtat] = useState<EtatFormation>(() => chargerEtat());
+  const [onglet, setOnglet] = useState<Onglet>('gestion');
 
   useEffect(() => {
     sauvegarderEtat(etat);
@@ -52,12 +54,18 @@ export function App() {
       </nav>
 
       <main>
-        <section className="card">
-          <h2>Squelette prêt</h2>
-          <p className="muted">
-            {etat.apprenants.length} apprenants et {etat.seances.length} séances chargés en démonstration.
-          </p>
-        </section>
+        {onglet === 'gestion' ? (
+          <GestionView
+            etat={etat}
+            onChangerEtat={setEtat}
+            onReinitialiserDemo={() => setEtat(creerDonneesDemo())}
+          />
+        ) : (
+          <section className="card">
+            <h2>Fonctionnalité en cours de livraison</h2>
+            <p className="muted">Cet onglet sera livré dans la boucle suivante.</p>
+          </section>
+        )}
       </main>
     </div>
   );
