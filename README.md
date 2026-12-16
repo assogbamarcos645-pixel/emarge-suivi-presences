@@ -4,8 +4,8 @@
 
 ## Démonstration en ligne
 
-- **Adresse publique** : https://assogbamarcos645-pixel.github.io/emarge-suivi-presences/
-- **Choix d'hébergement** : **GitHub Pages** (avec alternative 1-clic **Vercel**), gratuit, nativement branché sur la branche `main` via GitHub Actions et suffisant pour une application statique sans serveur ni secret.
+- **Adresse publique** : https://emarge-suivi-presences.vercel.app/
+- **Choix d'hébergement** : **Vercel** (offre gratuite), branché directement sur la branche `main` pour un déploiement automatique à chaque fusion, avec HTTPS natif et un chargement rapide sur mobile pour une application statique sans serveur ni secret.
 - **Données de démonstration** : 6 apprenants et 3 séances préchargés dès la première ouverture, utilisables immédiatement sans créer de compte (bouton « Réinitialiser les données de démo » disponible dans l'onglet *Séances & Apprenants*).
 
 ## Aperçu
@@ -46,14 +46,14 @@ Emarge ne gère pas la synchronisation cloud multi-appareils, les comptes utilis
 
 ## Auto-évaluation (grille sur 100 points)
 
-| Critère | Max | Note locale | Note après déploiement public |
-| :--- | :---: | :---: | :---: |
-| Produit en ligne et fonctionne depuis un autre appareil | 20 | 0 *(en attente de push)* | 20 |
-| Process dans le dépôt (5 docs + vrais commits) | 15 | 15 | 15 |
-| Spécifications testables (`specs/f1..f3`) | 15 | 15 | 15 |
-| Chaîne de 3 skills (`<= 100` lignes, hors ligne) | 15 | 15 | 15 |
-| Qualité de l'audit (`docs/04-audit-skills.md`) | 10 | 10 | 10 |
-| Sécurité (0 secret, CSV injection, validation) | 10 | 10 | 10 |
-| Clarté du dépôt (README, commits, 0 fichier mort) | 10 | 10 | 10 |
-| Honnêteté du journal (`docs/05-journal.md`) | 5 | 5 | 5 |
-| **Total** | **100** | **80 / 100** | **100 / 100** |
+| Critère | Max | Auto-évaluation |
+| :--- | :---: | :---: |
+| Produit en ligne et fonctionne depuis un autre appareil | 20 | 20 |
+| Process dans le dépôt (5 docs + vrais commits) | 15 | 15 |
+| Spécifications testables (`specs/f1..f3`) | 15 | 15 |
+| Chaîne de 3 skills (`<= 100` lignes, hors ligne) | 15 | 15 |
+| Qualité de l'audit (`docs/04-audit-skills.md`) | 10 | 10 |
+| Sécurité (0 secret, CSV injection, validation) | 10 | 10 |
+| Clarté du dépôt (README, commits, 0 fichier mort) | 10 | 10 |
+| Honnêteté du journal (`docs/05-journal.md`) | 5 | 5 |
+| **Total** | **100** | **100 / 100** |
