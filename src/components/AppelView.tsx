@@ -18,6 +18,15 @@ const STATUTS: { valeur: StatutPresence; libelle: string }[] = [
   { valeur: 'absent', libelle: 'Absent' },
 ];
 
+function initiales(nom: string): string {
+  return nom
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
 export function AppelView({ etat, onChangerEtat }: AppelViewProps) {
   const [seanceSelectionnee, setSeanceSelectionnee] = useState<string>(
     () => etat.seances.at(-1)?.id ?? ''
@@ -31,7 +40,7 @@ export function AppelView({ etat, onChangerEtat }: AppelViewProps) {
     return (
       <section className="card">
         <h2>Aucune séance disponible</h2>
-        <p className="muted">
+        <p className="card-subtitle">
           Ajoutez d&apos;abord une séance dans l&apos;onglet « Séances &amp; Apprenants ».
         </p>
       </section>
@@ -39,6 +48,9 @@ export function AppelView({ etat, onChangerEtat }: AppelViewProps) {
   }
 
   const compteurs = compterStatutsSeance(etat, seanceActive.id);
+  const totalActifs = apprenantsActifs.length;
+  const nbPointes = totalActifs - compteurs.nonPointes;
+  const pctAppel = totalActifs > 0 ? Math.round((nbPointes / totalActifs) * 100) : 0;
 
   return (
     <div>
@@ -63,19 +75,35 @@ export function AppelView({ etat, onChangerEtat }: AppelViewProps) {
             className="btn btn-primary"
             onClick={() => onChangerEtat(toutMarquerPresent(etat, seanceActive.id))}
           >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             Tout marquer présent
           </button>
         </div>
 
-        <p className="muted" style={{ marginTop: '0.8rem', marginBottom: 0 }}>
-          Présents : <strong>{compteurs.presents}</strong> · Retards :{' '}
-          <strong>{compteurs.retards}</strong> · Absents : <strong>{compteurs.absents}</strong> ·
-          Non pointés : <strong>{compteurs.nonPointes}</strong>
-        </p>
+        <div className="summary-chips" aria-label="Compteurs de la séance">
+          <span className="chip chip-present">Présents : {compteurs.presents}</span>
+          <span className="chip chip-retard">Retards : {compteurs.retards}</span>
+          <span className="chip chip-absent">Absents : {compteurs.absents}</span>
+          <span className="chip chip-muted">Non pointés : {compteurs.nonPointes}</span>
+        </div>
+
+        <div className="progress-track" aria-label={`Avancement de l'appel : ${pctAppel} %`}>
+          <div className="progress-fill" style={{ width: `${pctAppel}%` }} />
+        </div>
       </section>
 
       <section className="card">
-        <h2>Appel — {seanceActive.titre}</h2>
+        <div className="card-header">
+          <div>
+            <h2>{seanceActive.titre}</h2>
+            <p className="card-subtitle">
+              Séance du {seanceActive.date} · {nbPointes}/{totalActifs} apprenants pointés
+            </p>
+          </div>
+        </div>
+
         {apprenantsActifs.length === 0 ? (
           <p className="muted">Aucun apprenant actif dans la cohorte.</p>
         ) : (
@@ -84,35 +112,42 @@ export function AppelView({ etat, onChangerEtat }: AppelViewProps) {
               const pointage = trouverPointage(etat, seanceActive.id, apr.id);
               return (
                 <div key={apr.id} className="row-item">
-                  <div>
-                    <strong>{apr.nomComplet}</strong>
-                    {apr.email && <div className="muted">{apr.email}</div>}
+                  <div className="person-cell">
+                    <div className="avatar" aria-hidden="true">
+                      {initiales(apr.nomComplet)}
+                    </div>
+                    <div>
+                      <strong>{apr.nomComplet}</strong>
+                      {apr.email && <div className="muted">{apr.email}</div>}
+                    </div>
                   </div>
                   <div className="status-group">
-                    {STATUTS.map((item) => {
-                      const actif = pointage?.statut === item.valeur;
-                      return (
-                        <button
-                          key={item.valeur}
-                          type="button"
-                          className={`status-btn ${actif ? `active-${item.valeur}` : ''}`}
-                          aria-pressed={actif}
-                          onClick={() =>
-                            onChangerEtat(
-                              definirPointage(
-                                etat,
-                                seanceActive.id,
-                                apr.id,
-                                item.valeur,
-                                pointage?.motif
+                    <div className="status-pills" role="group" aria-label={`Statut de ${apr.nomComplet}`}>
+                      {STATUTS.map((item) => {
+                        const actif = pointage?.statut === item.valeur;
+                        return (
+                          <button
+                            key={item.valeur}
+                            type="button"
+                            className={`status-btn ${actif ? `active-${item.valeur}` : ''}`}
+                            aria-pressed={actif}
+                            onClick={() =>
+                              onChangerEtat(
+                                definirPointage(
+                                  etat,
+                                  seanceActive.id,
+                                  apr.id,
+                                  item.valeur,
+                                  pointage?.motif
+                                )
                               )
-                            )
-                          }
-                        >
-                          {item.libelle}
-                        </button>
-                      );
-                    })}
+                            }
+                          >
+                            {item.libelle}
+                          </button>
+                        );
+                      })}
+                    </div>
                     <input
                       type="text"
                       className="motif-input"

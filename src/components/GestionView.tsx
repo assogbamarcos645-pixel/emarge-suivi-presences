@@ -13,6 +13,20 @@ interface GestionViewProps {
   onReinitialiserDemo: () => void;
 }
 
+function initiales(nom: string): string {
+  return nom
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
+function formatDateCourte(iso: string): { jourMois: string; annee: string } {
+  const [annee, mois, jour] = iso.split('-');
+  return { jourMois: `${jour}/${mois}`, annee: annee ?? '' };
+}
+
 export function GestionView({ etat, onChangerEtat, onReinitialiserDemo }: GestionViewProps) {
   const [dateSeance, setDateSeance] = useState(() => new Date().toISOString().slice(0, 10));
   const [titreSeance, setTitreSeance] = useState('');
@@ -52,7 +66,12 @@ export function GestionView({ etat, onChangerEtat, onReinitialiserDemo }: Gestio
   return (
     <div>
       <section className="card">
-        <h2>Ajouter une séance ({etat.seances.length})</h2>
+        <div className="card-header">
+          <div>
+            <h2>Séances de formation ({etat.seances.length})</h2>
+            <p className="card-subtitle">Planifiez une nouvelle séance ou supprimez une séance existante.</p>
+          </div>
+        </div>
         <form className="form-grid" onSubmit={soumettreSeance}>
           <div className="field">
             <label htmlFor="seance-date">Date</label>
@@ -76,7 +95,7 @@ export function GestionView({ etat, onChangerEtat, onReinitialiserDemo }: Gestio
             />
           </div>
           <button type="submit" className="btn btn-primary">
-            Ajouter la séance
+            + Ajouter la séance
           </button>
         </form>
         {erreurSeance && (
@@ -89,30 +108,46 @@ export function GestionView({ etat, onChangerEtat, onReinitialiserDemo }: Gestio
           {etat.seances.length === 0 ? (
             <p className="muted">Aucune séance enregistrée.</p>
           ) : (
-            etat.seances.map((seance) => (
-              <div key={seance.id} className="row-item">
-                <div>
-                  <strong>{seance.titre}</strong>
-                  <div className="muted">{seance.date}</div>
+            etat.seances.map((seance) => {
+              const d = formatDateCourte(seance.date);
+              return (
+                <div key={seance.id} className="row-item">
+                  <div className="person-cell">
+                    <div className="date-pill" aria-hidden="true">
+                      <span>{d.jourMois}</span>
+                      <span style={{ fontWeight: 600, fontSize: '0.68rem', opacity: 0.78 }}>{d.annee}</span>
+                    </div>
+                    <div>
+                      <strong>{seance.titre}</strong>
+                      <div className="muted">{seance.date}</div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-danger-ghost"
+                    aria-label={`Supprimer la séance ${seance.titre}`}
+                    onClick={() => onChangerEtat(supprimerSeance(etat, seance.id))}
+                  >
+                    Supprimer
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-danger-ghost"
-                  aria-label={`Supprimer la séance ${seance.titre}`}
-                  onClick={() => onChangerEtat(supprimerSeance(etat, seance.id))}
-                >
-                  Supprimer
-                </button>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </section>
 
       <section className="card">
-        <h2>
-          Apprenants ({apprenantsActifs} actifs / {etat.apprenants.length} total)
-        </h2>
+        <div className="card-header">
+          <div>
+            <h2>
+              Apprenants ({apprenantsActifs} actifs / {etat.apprenants.length} total)
+            </h2>
+            <p className="card-subtitle">
+              Désactiver un apprenant le retire de l&apos;appel tout en conservant son historique.
+            </p>
+          </div>
+        </div>
         <form className="form-grid" onSubmit={soumettreApprenant}>
           <div className="field">
             <label htmlFor="apprenant-nom">Nom complet</label>
@@ -136,7 +171,7 @@ export function GestionView({ etat, onChangerEtat, onReinitialiserDemo }: Gestio
             />
           </div>
           <button type="submit" className="btn btn-primary">
-            Ajouter l&apos;apprenant
+            + Ajouter l&apos;apprenant
           </button>
         </form>
         {erreurApprenant && (
@@ -151,10 +186,18 @@ export function GestionView({ etat, onChangerEtat, onReinitialiserDemo }: Gestio
           ) : (
             etat.apprenants.map((apr) => (
               <div key={apr.id} className="row-item">
-                <div>
-                  <strong>{apr.nomComplet}</strong>{' '}
-                  {!apr.actif && <span className="badge badge-warn">Inactif</span>}
-                  {apr.email && <div className="muted">{apr.email}</div>}
+                <div className="person-cell">
+                  <div
+                    className={`avatar ${apr.actif ? '' : 'avatar-inactive'}`}
+                    aria-hidden="true"
+                  >
+                    {initiales(apr.nomComplet)}
+                  </div>
+                  <div>
+                    <strong>{apr.nomComplet}</strong>{' '}
+                    {!apr.actif && <span className="badge badge-warn">Inactif</span>}
+                    {apr.email && <div className="muted">{apr.email}</div>}
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -170,13 +213,17 @@ export function GestionView({ etat, onChangerEtat, onReinitialiserDemo }: Gestio
       </section>
 
       <section className="card">
-        <h2>Données de démonstration</h2>
-        <p className="muted">
-          Remet la cohorte et les séances dans leur état initial de démonstration.
-        </p>
-        <button type="button" className="btn" onClick={onReinitialiserDemo}>
-          Réinitialiser les données de démo
-        </button>
+        <div className="card-header" style={{ marginBottom: 0 }}>
+          <div>
+            <h2>Données de démonstration</h2>
+            <p className="card-subtitle">
+              Remet la cohorte, les séances et les pointages dans leur état initial de démonstration.
+            </p>
+          </div>
+          <button type="button" className="btn" onClick={onReinitialiserDemo}>
+            Réinitialiser la démo
+          </button>
+        </div>
       </section>
     </div>
   );
