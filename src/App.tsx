@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AppelView } from './components/AppelView';
+import { AssiduiteView } from './components/AssiduiteView';
 import { GestionView } from './components/GestionView';
 import type { EtatFormation } from './domain/types';
 import { creerDonneesDemo } from './storage/demoData';
@@ -63,12 +64,7 @@ export function App() {
             onReinitialiserDemo={() => setEtat(creerDonneesDemo())}
           />
         )}
-        {onglet === 'assiduite' && (
-          <section className="card">
-            <h2>Fonctionnalité en cours de livraison</h2>
-            <p className="muted">Cet onglet sera livré dans la boucle F3.</p>
-          </section>
-        )}
+        {onglet === 'assiduite' && <AssiduiteView etat={etat} />}
       </main>
     </div>
   );
